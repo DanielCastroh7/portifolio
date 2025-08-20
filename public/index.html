@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel L. Castro | Portfólio de Ciência de Dados e Estratégia de Crédito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+            color: #ccd6f6;
+        }
+        .glass-effect {
+            background: rgba(13, 30, 51, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .highlight-text { color: #64ffda; }
+        .section-title { color: #ccd6f6; font-weight: 700; }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+        .skill-tag {
+            background-color: #112240;
+            color: #64ffda;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        /* Estilos do Chatbot */
+        #chat-container {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 350px;
+            max-width: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+            transition: all 0.3s ease-in-out;
+        }
+        #chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+        .chat-message {
+            padding: 8px 12px;
+            border-radius: 18px;
+            margin-bottom: 8px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        .user-message { background-color: #2563eb; color: white; align-self: flex-end; }
+        .bot-message { background-color: #1e293b; color: #e2e8f0; align-self: flex-start; }
+
+        /* Estilos da Galeria Modal */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+            max-height: 80%;
+        }
+        .close-modal, .prev, .next {
+            position: absolute;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .close-modal { top: 15px; right: 35px; }
+        .prev, .next { top: 50%; transform: translateY(-50%); }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+        .close-modal:hover, .prev:hover, .next:hover { color: #bbb; }
+    </style>
+</head>
+<body class="leading-normal tracking-normal">
+
+    <!-- Header -->
+    <header class="fixed w-full z-30 top-0 text-white glass-effect">
+        <div class="w-full container mx-auto flex flex-wrap items-center justify-between mt-0 py-4 px-6">
+            <div class="pl-4 flex items-center">
+                <a class="text-white no-underline hover:no-underline font-bold text-2xl lg:text-3xl" href="#">
+                    <span class="highlight-text">&lt;</span> Crédito e Dados <span class="highlight-text">/&gt;</span>
+                </a>
+            </div>
+            <div class="block lg:hidden pr-4">
+                <button id="nav-toggle" class="flex items-center p-1 text-gray-500 hover:text-white">
+                    <svg class="fill-current h-6 w-6" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg>
+                </button>
+            </div>
+            <nav id="nav-content" class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden lg:block mt-2 lg:mt-0 bg-gray-900 lg:bg-transparent text-center p-4 lg:p-0 z-20">
+                <ul class="list-reset lg:flex justify-end flex-1 items-center">
+                    <li class="mr-3"><a class="inline-block py-2 px-4 text-white font-bold no-underline hover:text-gray-400" href="#sobre">Sobre Mim</a></li>
+                    <li class="mr-3"><a class="inline-block text-white no-underline hover:text-gray-400 hover:text-underline py-2 px-4" href="#projetos">Projetos</a></li>
+                    <li class="mr-3"><a class="inline-block text-white no-underline hover:text-gray-400 hover:text-underline py-2 px-4" href="#estrategia">Iniciativas Estratégicas</a></li>
+                    <li class="mr-3"><a class="inline-block text-white no-underline hover:text-gray-400 hover:text-underline py-2 px-4" href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-24">
+
+        <!-- Hero Section -->
+        <section class="pt-12 md:pt-24 pb-12">
+            <div class="max-w-4xl mx-auto text-center md:text-left">
+                <p class="text-lg highlight-text mb-2">Olá, meu nome é Daniel.</p>
+                <h1 class="text-4xl md:text-7xl font-extrabold text-gray-100">Daniel Lima Castro.</h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-400 mt-2">Eu construo soluções com dados e estratégia.</h2>
+                <p class="mt-6 text-lg max-w-3xl text-gray-400">
+                    Cientista de Dados e Analista de Estratégia de Crédito e Cobrança Pleno, apaixonado por transformar dados brutos em insights acionáveis e resultados de negócio mensuráveis. Minha experiência une modelagem preditiva avançada com uma visão estratégica para otimizar a jornada de crédito e impulsionar o crescimento.
+                </p>
+                <div class="mt-8">
+                    <a href="#projetos" class="bg-transparent border-2 border-green-300 text-green-300 font-bold py-3 px-8 rounded-lg hover:bg-green-300 hover:text-gray-900 transition duration-300">
+                        Veja meus projetos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Mim -->
+        <section id="sobre" class="py-20">
+            <h2 class="text-3xl font-bold text-center section-title mb-12">Sobre Mim</h2>
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-2/3 text-gray-400 text-lg space-y-4">
+                    <p>Com formação em Ciência de Dados, desenvolvi uma carreira focada em resolver problemas complexos no mercado financeiro. Atuo na intersecção entre tecnologia, análise de dados e estratégia de negócios, sempre com o objetivo de gerar valor e eficiência.</p>
+                    <p>Minha jornada me permitiu liderar projetos de ponta a ponta, desde a concepção e desenvolvimento de modelos de Machine Learning até a criação de planos de negócio detalhados para novos produtos de crédito. Tenho um perfil analítico e orientado a resultados, buscando constantemente inovar e superar desafios.</p>
+                    <p class="font-semibold text-gray-300 mt-6">Ferramentas e tecnologias que domino:</p>
+                    <div class="flex flex-wrap gap-4 mt-4">
+                        <span class="skill-tag">Python (SkLearn, Pandas, Numpy)</span>
+                        <span class="skill-tag">SQL (SQL Server, PostgreSQL, MySQL)</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">QlikView</span>
+                        <span class="skill-tag">HTML & CSS</span>
+                        <span class="skill-tag">Metabase</span>
+                        <span class="skill-tag">R/RStudio</span>
+                        <span class="skill-tag">Microstrategy</span>
+                        <span class="skill-tag">NoSQL (MongoDB)</span>
+                        <span class="skill-tag">Cloud Firebase</span>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <img src="https://i.imgur.com/1jnTPD9.jpeg" alt="Foto de Daniel Lima Castro" class="rounded-full border-4 border-green-300 shadow-lg w-64 h-64 md:w-80 md:h-80 object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos Técnicos com Galeria -->
+        <section id="projetos" class="py-20">
+            <h2 class="text-3xl font-bold text-center section-title mb-12">Projetos Técnicos de Destaque</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <!-- Projeto 1: Plataforma Jornada de Crédito -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Plataforma Completa de Jornada de Crédito</h3>
+                        <p class="text-gray-400 mb-4">Desenvolvimento de uma plataforma end-to-end para análise e concessão de crédito, integrando reconhecimento de imagem, IA e cadastro de clientes.</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li><strong class="highlight-text">Automatização de 80%</strong> do processo manual de análise.</li>
+                                <li>Redução do tempo de resposta ao cliente de horas para minutos.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">Python</span><span class="skill-tag">IA/ML</span><span class="skill-tag">SQL</span><span class="skill-tag">Reconhecimento de Imagem</span>
+                        </div>
+                    </div>
+                    <button onclick="openModal('proj1')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                </div>
+
+                <!-- Projeto 2: Luna IA -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Luna IA - Automação e Redução de Custos</h3>
+                        <p class="text-gray-400 mb-4">Criação de uma automação inteligente (RPA) para processos internos, otimizando tarefas repetitivas e liberando a equipe para atividades de maior valor estratégico.</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li><strong class="highlight-text">Redução de custos operacionais em 35%</strong> na área atendida.</li>
+                                <li>Aumento da produtividade da equipe em mais de 50%.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">Python</span><span class="skill-tag">Selenium</span><span class="skill-tag">Webscraping</span>
+                        </div>
+                    </div>
+                    <button onclick="openModal('proj2')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                </div>
+
+                <!-- Projeto 3: CSLX -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">CSLX - Collection Score LX</h3>
+                        <p class="text-gray-400 mb-4">Desenvolvimento de um modelo de Ensemble Learning para prever a probabilidade de pagamento de clientes inadimplentes nos próximos 60 dias.</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li>Modelo com <strong class="highlight-text">97% de acurácia</strong>, superando soluções de mercado.</li>
+                                <li>Aumento significativo na recuperação de crédito, gerando um ganho médio de <strong class="highlight-text">133 mil por mês</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">Python (SkLearn)</span><span class="skill-tag">Ensemble Learning</span><span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                    <button onclick="openModal('proj3')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                </div>
+
+                <!-- Projeto 4: Data Fake -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Data Fake - Plataforma de Dados Sintéticos</h3>
+                        <p class="text-gray-400 mb-4">Criação de uma plataforma para geração de dados fakes realistas para testes, desenvolvimento e estudos acadêmicos, respeitando a privacidade e a LGPD.</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li><strong class="highlight-text">Reconhecimento e uso nacional</strong> por estudantes e profissionais.</li>
+                                <li>Adotada por alunos de instituições como USP e universidades federais.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">Python</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button onclick="openModal('proj4')" class="w-1/2 bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                        <a href="https://gerador-dados-falsos.streamlit.app/" target="_blank" class="w-1/2 text-center bg-blue-500/20 text-blue-300 font-bold py-2 px-4 rounded-lg hover:bg-blue-500/40 transition duration-300">Ver App</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 5: PDI Agente -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">PDI Agente - IA para Desenvolvimento Individual</h3>
+                        <p class="text-gray-400 mb-4">Desenvolvimento de um agente de IA que auxilia usuários na criação e acompanhamento de seu Plano de Desenvolvimento Individual (PDI).</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li><strong class="highlight-text">Engajamento 3x maior</strong> dos colaboradores com seus PDIs.</li>
+                                <li>Personalização do desenvolvimento profissional em escala.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">IA Generativa</span><span class="skill-tag">Python</span><span class="skill-tag">Web</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button onclick="openModal('proj5')" class="w-1/2 bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                        <a href="https://pdi-agente.streamlit.app/" target="_blank" class="w-1/2 text-center bg-blue-500/20 text-blue-300 font-bold py-2 px-4 rounded-lg hover:bg-blue-500/40 transition duration-300">Ver App</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 6: Modelos Bacen 4966/21 -->
+                <div class="project-card glass-effect rounded-lg p-6 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Modelos Regulatórios Bacen (IFRS 9)</h3>
+                        <p class="text-gray-400 mb-4">Construção dos modelos de provisionamento de perdas esperadas (PD, LGD, EAD) para atender à nova norma do Banco Central (Res. 4966/21).</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li><strong class="highlight-text">Garantia de conformidade</strong> com as novas exigências do Bacen.</li>
+                                <li>Melhora na gestão de risco de crédito da instituição.</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag">Modelagem Estatística</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Regulação</span>
+                        </div>
+                    </div>
+                    <button onclick="openModal('proj6')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Galeria</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Iniciativas Estratégicas com Galeria -->
+        <section id="estrategia" class="py-20">
+            <h2 class="text-3xl font-bold text-center section-title mb-12">Iniciativas Estratégicas</h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+                
+                <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Estudo e Implantação de Produtos (PL e CDC)</h3>
+                        <p class="text-gray-400 mb-4">Liderei um estudo completo de perfil de cliente para estruturar e implantar dois novos produtos de crédito: Private Label (cartão da loja) e CDC (carnê).</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li>Definição do público-alvo com <strong class="highlight-text">alta precisão</strong>, maximizando a adesão.</li>
+                                <li>Expansão do portfólio de produtos, gerando novas fontes de receita.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openModal('strat1')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Evidências</button>
+                </div>
+
+                <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold highlight-text mb-2">Plano de Negócios para Produto de Crédito FGTS</h3>
+                        <p class="text-gray-400 mb-4">Construí um Business Case (BC) detalhado para a criação, implementação e análise de viabilidade de um novo produto de crédito com garantia do FGTS.</p>
+                        <div class="mb-4">
+                            <h4 class="font-bold text-gray-300">Resultados e Ganhos:</h4>
+                            <ul class="list-disc list-inside text-gray-400 mt-2">
+                                <li>Plano de negócios aprovado pela diretoria para implementação.</li>
+                                <li>Projeção de <strong class="highlight-text">rentabilidade e ROI</strong> que validou a viabilidade do produto.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openModal('strat2')" class="mt-4 w-full bg-green-500/20 text-green-300 font-bold py-2 px-4 rounded-lg hover:bg-green-500/40 transition duration-300">Ver Evidências</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="py-20 text-center">
+             <h2 class="text-3xl font-bold section-title mb-4">Vamos Conversar?</h2>
+             <p class="text-lg text-gray-400 max-w-xl mx-auto mb-8">Estou sempre aberto a novos desafios e oportunidades. Se você tem um projeto em mente ou quer saber mais sobre meu trabalho, entre em contato!</p>
+             <a href="https://wa.me/5511954507348?text=Olá" class="bg-green-400 text-gray-900 font-bold py-4 px-8 rounded-lg hover:bg-green-300 transition duration-300 text-lg">
+                <i class="fab fa-whatsapp fa-1x"></i>
+                 Manda "Oi" no Whats.
+             </a>
+             <div class="mt-12 flex justify-center gap-8">
+                <a href="https://www.linkedin.com/in/daniel-casthro/" target="_blank" class="text-gray-400 hover:highlight-text transition duration-300">
+                    <i class="fab fa-linkedin fa-3x"></i>
+                </a>
+                <a href="https://github.com/DanielCastroh7" target="_blank" class="text-gray-400 hover:highlight-text transition duration-300">
+                    <i class="fab fa-github fa-3x"></i>
+                </a>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500">
+            <p>&copy; 2024 Daniel Lima Castro. Todos os direitos reservados.</p>
+            <p>Construído com HTML, Tailwind CSS e muito café.</p>
+        </div>
+    </footer>
+
+    <!-- Botão e Janela do Chatbot -->
+    <button id="chat-button" class="bg-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-blue-700 transition">
+        <i class="fas fa-robot fa-2x"></i>
+    </button>
+    <div id="chat-container" class="glass-effect">
+        <div class="bg-gray-800 p-4 rounded-t-lg flex justify-between items-center">
+            <h3 class="text-white font-bold">Escrav.IA</h3>
+            <button id="close-chat" class="text-gray-300 hover:text-white">&times;</button>
+        </div>
+        <div id="chat-box" class="p-4 h-80 overflow-y-auto flex flex-col">
+             <div class="chat-message bot-message">
+                Olá, sou a EscravIA, uma IA criada pelo Daniel só pra tirar possíveis dúvidas que você possa ter sobre ele e até mesmo saber se o perfil dele se enquadra para o que você está buscando.
+             </div>
+        </div>
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex gap-2">
+                <input type="text" id="chat-input" class="flex-1 bg-gray-700 text-white rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite sua pergunta...">
+                <button id="send-chat" class="bg-blue-600 text-white rounded-full px-4 py-2 hover:bg-blue-700">&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal da Galeria -->
+    <div id="gallery-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <a class="prev">&#10094;</a>
+        <a class="next">&#10095;</a>
+    </div>
+
+    <script>
+        // --- LÓGICA DO CHATBOT ---
+        const chatContainer = document.getElementById('chat-container');
+        const chatButton = document.getElementById('chat-button');
+        const closeChat = document.getElementById('close-chat');
+        const sendChat = document.getElementById('send-chat');
+        const chatInput = document.getElementById('chat-input');
+        const chatBox = document.getElementById('chat-box');
+
+        // **MODIFICADO** A URL agora aponta para o nosso próprio back-end
+        const API_URL = '/api/chat'; 
+        
+        chatButton.addEventListener('click', () => chatContainer.style.display = 'block');
+        closeChat.addEventListener('click', () => chatContainer.style.display = 'none');
+        sendChat.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        async function sendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+
+            appendMessage(userMessage, 'user');
+            chatInput.value = '';
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    // **MODIFICADO** Enviamos apenas a mensagem do usuário
+                    body: JSON.stringify({ message: userMessage })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                // **MODIFICADO** A resposta agora vem em 'data.reply'
+                const botMessage = data.reply;
+                appendMessage(botMessage, 'bot');
+
+            } catch (error) {
+                console.error("Erro ao contatar o back-end:", error);
+                appendMessage("Desculpe, estou com problemas para me conectar no momento. Tente novamente mais tarde.", 'bot');
+            }
+        }
+
+        function appendMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            // Sanitize message to prevent HTML injection
+            messageDiv.textContent = message;
+            messageDiv.className = `chat-message ${sender}-message`;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Auto-scroll
+        }
+
+        // --- LÓGICA DA GALERIA ---
+        const modal = document.getElementById('gallery-modal');
+        const modalImg = document.getElementById('modal-img');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        
+        let currentProjectImages = [];
+        let currentImageIndex = 0;
+
+        const projectImages = {
+            'proj1': [
+                'https://i.imgur.com/gQQ2tPM.jpeg',
+                'https://i.imgur.com/09vdrCF.jpeg',
+                'https://i.imgur.com/h4iijXw.jpeg',
+                'https://i.imgur.com/D9WBJRM.jpeg'
+            ],
+            'proj2': [
+                'https://i.imgur.com/ZWr2vVH.png',
+                'https://i.imgur.com/f8hhqK7.png',
+                'https://i.imgur.com/SyG9wvx.png',
+                'https://i.imgur.com/KqSlSXC.png'
+            ],
+            'proj3': [
+                'https://i.imgur.com/ikQUsGm.png',
+                'https://i.imgur.com/YedqHbE.png',
+                'https://i.imgur.com/0yOAjUD.png'
+            ],
+            'proj4': [
+                'https://i.imgur.com/1NKxYm3.png',
+                'https://i.imgur.com/nfI9UIK.png'
+            ],
+            'proj5': [
+                'https://i.imgur.com/oNHrraB.jpeg'
+            ],
+            'proj6': [
+                'https://i.imgur.com/mnaVSNO.png'
+            ],
+            'strat1': [
+                'https://placehold.co/800x600/1e293b/ffffff?text=Para+ver+as+evidências+só+assinando+um+NDA+comigo+rsrsrs',
+                'https://placehold.co/800x600/1e293b/ffffff?text=Para+ver+as+evidências+só+assinando+um+NDA+comigo+rsrsrs'
+            ],
+            'strat2': [
+                'https://placehold.co/800x600/1e293b/ffffff?text=Para+ver+as+evidências+só+assinando+um+NDA+comigo+rsrsrs'
+            ]
+        };
+
+        function openModal(projectId) {
+            currentProjectImages = projectImages[projectId];
+            if (!currentProjectImages || currentProjectImages.length === 0) return;
+            
+            currentImageIndex = 0;
+            updateModalImage();
+            modal.style.display = 'flex';
+        }
+
+        function updateModalImage() {
+            modalImg.src = currentProjectImages[currentImageIndex];
+            prevBtn.style.display = currentImageIndex === 0 ? 'none' : 'block';
+            nextBtn.style.display = currentImageIndex === currentProjectImages.length - 1 ? 'none' : 'block';
+        }
+
+        closeModalBtn.onclick = () => modal.style.display = 'none';
+        prevBtn.onclick = () => {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                updateModalImage();
+            }
+        };
+        nextBtn.onclick = () => {
+            if (currentImageIndex < currentProjectImages.length - 1) {
+                currentImageIndex++;
+                updateModalImage();
+            }
+        };
+
+        // Fechar modal ao clicar fora da imagem
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // Script para o menu mobile
+        document.getElementById('nav-toggle').onclick = function(){
+            document.getElementById("nav-content").classList.toggle("hidden");
+        }
+    </script>
+</body>
+</html>
